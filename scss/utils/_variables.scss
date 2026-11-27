@@ -1,0 +1,48 @@
+// ============================================================
+// VARIABLES SCSS (utilisées à la compilation)
+// ============================================================
+
+// Points de rupture (mobile first)
+$tablette: 600px;
+$desktop: 990px;
+
+// Largeur de la colonne centrale
+$column-width: 560px;
+
+// Couleurs des raretés : utilisées dans une boucle @each (voir components/_rarity.scss)
+$rarities: (
+    "commune": #94a3b8,
+    "rare": #3b82f6,
+    "epique": #a855f7,
+    "legendaire": #f59e0b
+);
+
+
+// ============================================================
+// VARIABLES CSS (lues par le navigateur)
+// ============================================================
+
+:root {
+
+    /* Couleurs */
+    --bg: #f5f3ff;
+    --surface: #ffffff;
+    --border: #e4e0f5;
+    --text: #1e1b2e;
+    --muted: #6b6684;
+    --primary: #6d4aff;
+    --primary-hover: #5a37ea;
+    --success: #16a34a;
+    --danger: #e11d48;
+    --gold: #fff7e0;
+    --gold-border: #fde68a;
+
+    /* Polices */
+    --font-titre: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Formes */
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(60, 40, 140, 0.08);
+
+}

@@ -1,0 +1,25 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    input,
+    select {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-family: var(--font-text);
+        font-size: 15px;
+    }
+}

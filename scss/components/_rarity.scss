@@ -1,0 +1,27 @@
+@use "../utils/variables" as *;
+
+// Une classe par rareté, générée à partir de la map $rarities :
+// .rarity-commune, .rarity-rare, .rarity-epique, .rarity-legendaire
+// Chaque classe définit la variable CSS --rarity, utilisée par les composants.
+@each $name, $color in $rarities {
+    .rarity-#{$name} {
+        --rarity: #{$color};
+    }
+}
+
+// Légende des raretés (pastille de couleur devant le texte)
+.legend {
+    li {
+        font-size: 13px;
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 6px;
+            background-color: var(--rarity);
+            border-radius: 50%;
+        }
+    }
+}

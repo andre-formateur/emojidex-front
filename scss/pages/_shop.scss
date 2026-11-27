@@ -1,0 +1,37 @@
+.shop-item {
+    text-align: center;
+
+    &__icon {
+        font-size: 64px;
+        line-height: 1;
+    }
+
+    &__price {
+        font-size: 22px;
+        font-weight: 800;
+    }
+}
+
+// Chances de chaque rareté
+.chances {
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+
+        &::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: var(--rarity);
+            border-radius: 50%;
+        }
+
+        span {
+            flex: 1;
+            text-align: left;
+        }
+    }
+}

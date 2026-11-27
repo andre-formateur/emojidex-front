@@ -1,0 +1,9 @@
+// La page d'inscription reprend la mise en page de la connexion (.auth, voir _login.scss)
+.register-gift {
+    padding: 8px 12px;
+    background-color: var(--gold);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+}

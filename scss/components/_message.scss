@@ -1,0 +1,23 @@
+// Un message vide est invisible : il suffit d'écrire un texte dedans pour l'afficher
+.message {
+    padding: 10px 14px;
+    border-left: 4px solid;
+    border-radius: 8px;
+    font-size: 14px;
+
+    &:empty {
+        display: none;
+    }
+
+    &--error {
+        background-color: #ffe4ea;
+        border-color: var(--danger);
+        color: var(--danger);
+    }
+
+    &--success {
+        background-color: #dcfce7;
+        border-color: var(--success);
+        color: var(--success);
+    }
+}

@@ -1,0 +1,40 @@
+// Une case de la collection
+.emoji-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 4px;
+    background-color: var(--surface);
+    border: 2px solid var(--rarity);
+    border-radius: 14px;
+    text-align: center;
+
+    &__char {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    &__name {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    // Emoji pas encore obtenu
+    &--missing {
+        background-color: #f1eff8;
+        border-style: dashed;
+
+        .emoji-tile__char {
+            opacity: 0.4;
+        }
+    }
+
+    // Emoji légendaire obtenu : mis en valeur
+    &.rarity-legendaire:not(.emoji-tile--missing) {
+        background-color: #fffbeb;
+        box-shadow: 0 0 0 3px #fde68a;
+    }
+}

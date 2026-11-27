@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription | Emojidex</title>
+    <meta name="description" content="Jouez à pierre-feuille-ciseaux, gagnez des crédits, ouvrez des boosters et complétez votre collection de 80 emojis.">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- MAIN -->
+    <main class="column auth flex flex-column gap-2">
+
+        <h1 class="auth__logo">✨ Emojidex</h1>
+        <p class="register-gift">🎁 5 crédits offerts à l'inscription : de quoi ouvrir votre premier booster !</p>
+
+        <!-- FORMULAIRE D'INSCRIPTION -->
+        <section class="card">
+            <form id="register-form" class="form">
+                <h2>Créer un compte</h2>
+
+                <label>
+                    Pseudo
+                    <input type="text" id="username" minlength="2" maxlength="20" required>
+                </label>
+
+                <label>
+                    E-mail
+                    <input type="email" id="email" autocomplete="email" required>
+                </label>
+
+                <label>
+                    Mot de passe (6 caractères minimum)
+                    <input type="password" id="password" autocomplete="new-password" minlength="6" required>
+                </label>
+
+                <!-- Message d'erreur : invisible tant qu'il est vide -->
+                <p id="error" class="message message--error"></p>
+
+                <button type="submit" class="button-primary">Créer mon compte</button>
+            </form>
+        </section>
+
+        <p class="center-text muted-text">Déjà inscrit ? <a href="./index.html">Se connecter</a></p>
+
+    </main>
+
+    <script src="./js/views/inscription.js" type="module"></script>
+
+</body>
+</html>

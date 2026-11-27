@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | Emojidex</title>
+    <meta name="description" content="Jouez à pierre-feuille-ciseaux, gagnez des crédits, ouvrez des boosters et complétez votre collection de 80 emojis.">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- MAIN -->
+    <main class="column auth flex flex-column gap-2">
+
+        <h1 class="auth__logo">✨ Emojidex</h1>
+        <p class="muted-text center-text">Jouez, gagnez des crédits, collectionnez les 80 emojis !</p>
+
+        <!-- FORMULAIRE DE CONNEXION -->
+        <section class="card">
+            <form id="login-form" class="form">
+                <h2>Connexion</h2>
+
+                <label>
+                    E-mail
+                    <input type="email" id="email" autocomplete="email" required>
+                </label>
+
+                <label>
+                    Mot de passe
+                    <input type="password" id="password" autocomplete="current-password" required>
+                </label>
+
+                <!-- Message d'erreur : invisible tant qu'il est vide -->
+                <p id="error" class="message message--error"></p>
+
+                <button type="submit" class="button-primary">Se connecter</button>
+            </form>
+        </section>
+
+        <p class="center-text muted-text">Pas encore de compte ? <a href="./register.html">S'inscrire</a></p>
+
+    </main>
+
+    <script src="./js/views/connexion.js" type="module"></script>
+
+</body>
+</html>

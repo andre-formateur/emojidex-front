@@ -1,0 +1,51 @@
+@use "./variables" as *;
+
+// ============================================================
+// MEDIA QUERIES (mobile first : le style de base est celui du mobile)
+// ============================================================
+
+@mixin tablette {
+    @media screen and (min-width: $tablette) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media screen and (min-width: $desktop) {
+        @content;
+    }
+}
+
+// ============================================================
+// BLOCS RÉUTILISABLES
+// ============================================================
+
+// Carte blanche avec bordure, arrondi et ombre
+@mixin card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+// Bouton : couleur de fond et couleur au survol
+@mixin button($bkg, $bkg-hover) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: $bkg;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 250ms;
+
+    &:hover {
+        background-color: $bkg-hover;
+    }
+}

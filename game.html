@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jouer | Emojidex</title>
+    <meta name="description" content="Jouez à pierre-feuille-ciseaux, gagnez des crédits, ouvrez des boosters et complétez votre collection de 80 emojis.">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="column">
+            <div class="flex flex-row flex-js-space-between flex-ai-center gap-2">
+                <a href="./collection.html" class="logo">✨ Emojidex</a>
+                <div class="flex flex-row flex-ai-center gap-1">
+                    <span class="header__credits">🪙 <span id="credits"></span></span>
+                    <button type="button" id="logout-button" class="header__logout" aria-label="Se déconnecter" title="Se déconnecter">⏻</button>
+                </div>
+            </div>
+
+            <nav class="tabs grid grid-4">
+                <a href="./collection.html" class="tabs__link">
+                    <span class="tabs__icon">📖</span> Collection
+                </a>
+                <a href="./game.html" class="tabs__link active">
+                    <span class="tabs__icon">✊</span> Jouer
+                </a>
+                <a href="./shop.html" class="tabs__link">
+                    <span class="tabs__icon">🛒</span> Boutique
+                </a>
+                <a href="./boosters.html" class="tabs__link">
+                    <span class="tabs__icon">🎁</span> Boosters
+                    <span id="booster-count" class="tabs__badge"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="column flex flex-column gap-2">
+
+        <h1>Pierre, feuille, ciseaux</h1>
+        <p class="muted-text">Affrontez l'API ! Chaque victoire rapporte <strong>1 crédit</strong>.</p>
+
+        <!-- COUPS -->
+        <div class="grid grid-3 gap-2">
+            <button type="button" class="move-button" data-move="pierre">
+                <span class="move-button__icon">✊</span> Pierre
+            </button>
+            <button type="button" class="move-button" data-move="feuille">
+                <span class="move-button__icon">✋</span> Feuille
+            </button>
+            <button type="button" class="move-button" data-move="ciseaux">
+                <span class="move-button__icon">✌️</span> Ciseaux
+            </button>
+        </div>
+
+        <p id="error" class="message message--error"></p>
+
+        <!-- RÉSULTAT (généré en JavaScript : voir buildResult) -->
+        <div id="result" class="game-result"></div>
+
+        <!-- STATISTIQUES -->
+        <ul class="stats grid grid-3 gap-1">
+            <li><strong id="wins">0</strong><span class="small-text muted-text">Victoires</span></li>
+            <li><strong id="draws">0</strong><span class="small-text muted-text">Égalités</span></li>
+            <li><strong id="losses">0</strong><span class="small-text muted-text">Défaites</span></li>
+        </ul>
+
+    </main>
+
+    <script src="./js/views/game.js" type="module"></script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+// Boutons pierre / feuille / ciseaux
+.move-button {
+    @extend %game-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 150ms;
+
+    &:hover {
+        border-color: var(--primary);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+
+    &__icon {
+        font-size: 40px;
+    }
+}
+
+// Conteneur du résultat : caché tant qu'aucune partie n'a été jouée
+.game-result:empty {
+    display: none;
+}
+
+// Résultat d'une partie
+.result {
+    @extend %game-box;
+    padding: 20px;
+    text-align: center;
+    animation: pop 350ms ease-out;
+
+    &__hand {
+        font-size: 44px;
+    }
+
+    &__versus {
+        color: var(--muted);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    &__text {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    &--victoire {
+        border-color: var(--success);
+
+        .result__text {
+            color: var(--success);
+        }
+    }
+
+    &--defaite {
+        border-color: var(--danger);
+
+        .result__text {
+            color: var(--danger);
+        }
+    }
+}
+
+// Compteurs victoires / égalités / défaites
+.stats {
+    li {
+        padding: 10px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    strong {
+        display: block;
+        font-size: 22px;
+    }
+}
+
+// Base commune des boutons de coup et du résultat
+%game-box {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

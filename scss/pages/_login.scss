@@ -1,0 +1,10 @@
+// Pages de connexion et d'inscription : contenu centré verticalement
+.auth {
+    min-height: 100vh;
+    justify-content: center;
+
+    &__logo {
+        font-size: 32px;
+        text-align: center;
+    }
+}

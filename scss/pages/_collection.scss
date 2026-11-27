@@ -1,0 +1,46 @@
+// Barre de progression de la collection
+.progress {
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 100px;
+    background-color: #ece8fb;
+    overflow: hidden;
+
+    &::-webkit-progress-bar {
+        background-color: #ece8fb;
+        border-radius: 100px;
+    }
+
+    &::-webkit-progress-value {
+        background: linear-gradient(90deg, var(--primary), #a855f7);
+        border-radius: 100px;
+    }
+
+    &::-moz-progress-bar {
+        background: linear-gradient(90deg, var(--primary), #a855f7);
+        border-radius: 100px;
+    }
+}
+
+// Filtres : 3 listes déroulantes côte à côte
+.filters {
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    select {
+        width: 100%;
+        min-height: 40px;
+        padding: 4px 6px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+    }
+}

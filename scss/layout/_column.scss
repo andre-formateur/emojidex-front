@@ -1,0 +1,9 @@
+@use "../utils/variables" as *;
+
+// Colonne centrale : pleine largeur sur mobile, $column-width maximum sur grand écran
+.column {
+    width: 100%;
+    max-width: $column-width;
+    margin: 0 auto;
+    padding: 16px;
+}

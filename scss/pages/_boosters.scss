@@ -1,0 +1,116 @@
+@use "../utils/mixins" as *;
+
+// Un booster pas encore ouvert
+.booster-item {
+    @include card;
+    padding: 12px 16px;
+
+    &__icon {
+        font-size: 32px;
+    }
+}
+
+// Aucun booster à ouvrir
+.empty {
+    padding: 24px 16px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+
+// Emojis révélés à l'ouverture
+.reveal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 4px;
+    background-color: var(--surface);
+    border: 3px solid var(--rarity);
+    border-radius: 14px;
+    text-align: center;
+
+    // Animation simple : les cartes apparaissent l'une après l'autre
+    opacity: 0;
+    animation: reveal 500ms ease-out forwards;
+
+    &__char {
+        font-size: 38px;
+        line-height: 1.2;
+    }
+
+    &__name {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    &__rarity {
+        color: var(--rarity);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    &__tag {
+        padding: 1px 8px;
+        border-radius: 100px;
+        font-size: 11px;
+        font-weight: 700;
+
+        &--new {
+            background-color: var(--success);
+            color: #ffffff;
+        }
+
+        &--duplicate {
+            background-color: #eeecf5;
+            color: var(--muted);
+        }
+    }
+
+    &.rarity-legendaire {
+        background-color: #fffbeb;
+        box-shadow: 0 0 0 3px #fde68a;
+    }
+}
+
+// Un délai différent pour chacune des 5 cartes : 100ms, 500ms, 900ms…
+@for $i from 1 through 5 {
+    .reveal-card:nth-child(#{$i}) {
+        animation-delay: #{100 + ($i - 1) * 400}ms;
+    }
+}
+
+.reveal-summary {
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    animation: reveal 400ms ease-out 2200ms forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+// Animations désactivées si l'utilisateur le demande
+@media (prefers-reduced-motion: reduce) {
+    .reveal-card,
+    .reveal-summary,
+    .result {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+// Conteneur de l'ouverture : caché tant qu'aucun booster n'a été ouvert
+.reveal-container:empty {
+    display: none;
+}

@@ -1,0 +1,22 @@
+@use "../utils/mixins" as *;
+
+.grid {
+    display: grid;
+}
+
+$gridColumns: 1, 2, 3, 4, 5, 6;
+
+@each $column in $gridColumns {
+    .grid-#{$column} {
+        grid-template-columns: repeat($column, 1fr);
+    }
+}
+
+// Colonnes à partir de la tablette (ex. : class="grid grid-4 md-grid-5")
+@include tablette {
+    @each $column in $gridColumns {
+        .md-grid-#{$column} {
+            grid-template-columns: repeat($column, 1fr);
+        }
+    }
+}

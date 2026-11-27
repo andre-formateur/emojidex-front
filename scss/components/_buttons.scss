@@ -1,0 +1,15 @@
+@use "../utils/mixins" as *;
+
+.button-primary {
+    @include button(var(--primary), var(--primary-hover));
+}
+
+.button-small {
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 14px;
+}
+
+.button-full {
+    width: 100%;
+}

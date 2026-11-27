@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ma collection | Emojidex</title>
+    <meta name="description" content="Jouez à pierre-feuille-ciseaux, gagnez des crédits, ouvrez des boosters et complétez votre collection de 80 emojis.">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="column">
+            <div class="flex flex-row flex-js-space-between flex-ai-center gap-2">
+                <a href="./collection.html" class="logo">✨ Emojidex</a>
+                <div class="flex flex-row flex-ai-center gap-1">
+                    <span class="header__credits">🪙 <span id="credits"></span></span>
+                    <button type="button" id="logout-button" class="header__logout" aria-label="Se déconnecter" title="Se déconnecter">⏻</button>
+                </div>
+            </div>
+
+            <nav class="tabs grid grid-4">
+                <a href="./collection.html" class="tabs__link active">
+                    <span class="tabs__icon">📖</span> Collection
+                </a>
+                <a href="./game.html" class="tabs__link">
+                    <span class="tabs__icon">✊</span> Jouer
+                </a>
+                <a href="./shop.html" class="tabs__link">
+                    <span class="tabs__icon">🛒</span> Boutique
+                </a>
+                <a href="./boosters.html" class="tabs__link">
+                    <span class="tabs__icon">🎁</span> Boosters
+                    <span id="booster-count" class="tabs__badge"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="column flex flex-column gap-2">
+
+        <h1>Ma collection</h1>
+
+        <!-- PROGRESSION -->
+        <section class="card flex flex-column gap-1">
+            <div class="flex flex-row flex-js-space-between">
+                <strong>Progression</strong>
+                <strong><span id="owned-count">0</span> / <span id="total-count">80</span></strong>
+            </div>
+            <progress id="progress" class="progress" max="80" value="0"></progress>
+            <ul class="legend flex flex-row flex-wrap gap-2">
+                <li class="rarity-commune">Commune</li>
+                <li class="rarity-rare">Rare</li>
+                <li class="rarity-epique">Épique</li>
+                <li class="rarity-legendaire">Légendaire</li>
+            </ul>
+        </section>
+
+        <!-- FILTRES -->
+        <form id="filters" class="filters grid grid-3 gap-1">
+            <label>
+                Type
+                <select id="type-filter">
+                    <option value="tous">Tous</option>
+                    <option value="visages">Visages</option>
+                    <option value="animaux">Animaux</option>
+                    <option value="nourriture">Nourriture</option>
+                    <option value="nature">Nature</option>
+                    <option value="objets">Objets</option>
+                    <option value="activites">Activités</option>
+                    <option value="voyages">Voyages</option>
+                    <option value="symboles">Symboles</option>
+                </select>
+            </label>
+            <label>
+                Rareté
+                <select id="rarity-filter">
+                    <option value="tous">Toutes</option>
+                    <option value="commune">Commune</option>
+                    <option value="rare">Rare</option>
+                    <option value="epique">Épique</option>
+                    <option value="legendaire">Légendaire</option>
+                </select>
+            </label>
+            <label>
+                Emojis
+                <select id="owned-filter">
+                    <option value="tous">Tous</option>
+                    <option value="true">Obtenus</option>
+                    <option value="false">Manquants</option>
+                </select>
+            </label>
+        </form>
+
+        <p id="result-count" class="small-text muted-text"></p>
+        <p id="error" class="message message--error"></p>
+
+        <!-- GRILLE D'EMOJIS (générée en JavaScript : voir buildEmojiTile) -->
+        <ul id="emoji-grid" class="grid grid-4 md-grid-5 gap-1"></ul>
+
+    </main>
+
+    <script src="./js/views/collection.js" type="module"></script>
+
+</body>
+</html>
